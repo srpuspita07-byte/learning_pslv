@@ -1,0 +1,32 @@
+PANDUAN REKAP HASIL SISWA
+
+A. Cara 1 - Tanpa pengaturan (satu perangkat)
+Nilai siswa tersimpan di peramban perangkat yang dipakai. Guru membuka tab "5 Rekap",
+memasukkan kode guru (awalnya: guru123, ubah di script.js pada baris PIN), lalu klik
+"Unduh CSV" untuk dibuka di Excel/Google Sheets. Cocok bila semua siswa memakai
+komputer yang sama (misalnya lab komputer).
+
+B. Cara 2 - Rekap otomatis dari semua perangkat (Google Sheets)
+1. Buka sheets.google.com, buat spreadsheet baru (kosong).
+2. Menu Extensions (Ekstensi) > Apps Script. Hapus isi bawaan, tempel kode di bawah, klik Save.
+3. Klik Deploy > New deployment > ikon roda gigi > pilih "Web app".
+   Execute as: Me. Who has access: Anyone. Klik Deploy, izinkan akses, lalu salin "Web app URL".
+4. Buka script.js, isi baris:  var SHEET_URL="";  menjadi  var SHEET_URL="URL-yang-disalin";
+5. Unggah ulang script.js ke GitHub (commit). Setiap siswa menekan Periksa, nilainya masuk ke Sheet.
+
+Kode Apps Script: salin seluruh isi file Code.gs (ada di folder ini).
+
+Rekap di website: guru membuka tab 5 Rekap, mengisi Kode guru (sama dengan PIN_GURU di Code.gs; awalnya guru123),
+lalu tabel nilai semua siswa dari semua perangkat tampil langsung, lengkap dengan filter kelas dan rata-rata.
+Kode guru diperiksa oleh Google Apps Script, bukan oleh website.
+Setelah mengubah Code.gs, buat New deployment lagi dan pakai URL baru di script.js.
+
+Uji koneksi: buka Web app URL di peramban; bila muncul tulisan "Koneksi rekap PLSV aktif.", berarti berhasil.
+Data lama di perangkat bisa dikirim sekaligus lewat tab Rekap > Kirim ke Sheets.
+
+Catatan:
+- Skor: tiap tahap maksimal 25 (total 100). Penuh bila benar pada percobaan pertama / tanpa kesalahan,
+  lebih rendah bila perlu beberapa percobaan.
+- Kode guru dan URL Apps Script terlihat di kode website, jadi jangan dipakai untuk data sensitif.
+  Gunakan nama panggilan atau inisial bila perlu.
+- Bila perangkat dipakai bergantian, siswa menekan "Ganti siswa" sebelum pindah.

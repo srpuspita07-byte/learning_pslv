@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar PLSV dengan Neraca – Pendekatan RME</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<h1>⚖️ Belajar PLSV dari Masalah Nyata</h1>
+<p class="sub">Temukan sendiri cara menyelesaikan persamaan linear satu variabel</p>
+<div id="idc" class="card"><h2>Identitas siswa</h2>
+<div class="row"><input id="nm" placeholder="Nama" style="width:190px;text-align:left"> <input id="kl" placeholder="Kelas" style="width:90px"> <button class="b" onclick="start()">Mulai</button></div>
+<p class="prog" id="idm">Hasil belajarmu akan dicatat dan masuk ke rekap.</p></div>
+<div id="app" class="hide">
+<p class="prog">Siswa: <b id="who"></b> <button class="b g" style="padding:3px 10px" onclick="logout()">Ganti siswa</button></p>
+<div class="pg"><i id="bar"></i></div>
+<nav>
+<button id="t1" class="on" onclick="tab(1)">1 Masalah</button>
+<button id="t2" onclick="tab(2)">2 Model</button>
+<button id="t3" onclick="tab(3)">3 Cerita</button>
+<button id="t4" onclick="tab(4)">4 Simpulan</button>
+<button id="t5" onclick="tab(5)">5 Rekap</button>
+</nav>
+
+<section id="p1">
+<div class="card">
+<h2>🍊 Masalah: Timbangan di Pasar</h2>
+<p>Bu Sari menimbang jeruk. Di piringan kiri ada <b>satu kantong jeruk</b> (beratnya dirahasiakan) dan beberapa balok. Di piringan kanan hanya ada balok. Setiap balok beratnya <b>100 gram</b>.</p>
+<p><b>Tugasmu:</b> cari tahu berat satu kantong jeruk <u>tanpa membuka kantongnya</u>. Ketuk balok untuk mengambilnya, lalu amati neracanya.</p>
+</div>
+<div class="card">
+<div id="sc1"></div>
+<div class="note" id="m1"></div>
+<div class="row"><button class="b g" onclick="reset1()">Ulangi</button><button class="b g" onclick="new1()">Soal baru</button></div>
+<p>Menurutmu, satu kantong jeruk beratnya sama dengan <input id="a1" type="number" inputmode="numeric"> balok. <button class="b" onclick="chk1()">Periksa</button></p>
+<p id="f1"></p>
+</div>
+</section>
+
+<section id="p2" class="hide">
+<div class="card">
+<h2>Dari neraca ke bahasa matematika</h2>
+<p>Sekarang ada beberapa kantong jeruk yang sama berat. Beratnya satu kantong kita sebut <b>x</b> balok. Lakukan sesuatu pada <u>kedua sisi</u> neraca sampai tersisa satu kantong sendirian.</p>
+<div class="eq" id="eq2"></div>
+<div id="sc2"></div>
+<div class="note" id="m2"></div>
+<div class="row">Kurangi kedua ruas dengan <input id="n1" type="number" value="1" min="1"> <button class="b" onclick="op2(0)">Kurangi</button></div>
+<div class="row" style="margin-top:8px">Bagi kedua ruas dengan <input id="n2" type="number" value="2" min="2"> <button class="b" onclick="op2(1)">Bagi</button></div>
+<h2>Catatan langkahmu</h2>
+<div class="log" id="log2"></div>
+<div class="row"><button class="b g" onclick="new2()">Soal baru</button></div>
+</div>
+</section>
+
+<section id="p3" class="hide">
+<div class="card">
+<p class="prog" id="sc3"></p>
+<p id="st3"></p>
+<p><b id="qs3"></b></p>
+<h2>Langkah 1: pilih model matematikanya</h2>
+<div id="op3"></div>
+<div id="s3b" class="hide">
+<h2>Langkah 2: selesaikan</h2>
+<p>x = <input id="a3" type="number" inputmode="numeric"> <span id="un3"></span> <button class="b" onclick="chk3()">Periksa</button></p>
+</div>
+<p id="f3"></p>
+<div class="row"><button class="b g" onclick="new3()">Soal berikutnya</button></div>
+</div>
+</section>
+
+<section id="p4" class="hide">
+<div class="card">
+<h2>Tulis kesimpulanmu sendiri</h2>
+<p>Berdasarkan temuanmu, lengkapi kalimat berikut.</p>
+<p>1. Persamaan seperti neraca yang selalu
+<select id="k1"><option value="">pilih</option><option value="a">seimbang</option><option value="b">miring</option></select>.</p>
+<p>2. Jika ruas kiri dikurangi 3, ruas kanan harus
+<select id="k2"><option value="">pilih</option><option value="a">dikurangi 3</option><option value="b">ditambah 3</option><option value="c">dibiarkan</option></select>.</p>
+<p>3. Pada 3x + 2 = 11, langkah pertama adalah
+<select id="k3"><option value="">pilih</option><option value="a">membagi kedua ruas dengan 3</option><option value="b">mengurangi kedua ruas dengan 2</option></select>.</p>
+<p>4. Untuk mendapat satu x dari 3x, kedua ruas harus
+<select id="k4"><option value="">pilih</option><option value="a">dikurangi 3</option><option value="b">dibagi 3</option></select>.</p>
+<button class="b" onclick="chk4()">Periksa</button>
+<p id="f4"></p>
+<div class="note hide" id="sum"><b>Rangkuman:</b> Pada persamaan ax + b = c, lakukan operasi yang sama pada kedua ruas: (1) kurangi kedua ruas dengan b, (2) bagi kedua ruas dengan a. Hasilnya x = (c − b) ÷ a.</div>
+</div>
+</section>
+
+<section id="p5" class="hide">
+<div class="card"><h2>Hasil belajarmu</h2><div id="mine"></div></div>
+<div class="card"><h2>Rekap kelas (khusus guru)</h2>
+<div class="row" id="pinr"><input id="pin" type="password" placeholder="Kode guru" style="width:140px"> <button class="b" onclick="unlock()">Buka</button></div>
+<p class="prog" id="pm"></p>
+<div id="tcb" class="hide">
+<div class="row"><select id="fk" onchange="rk()"><option value="">Semua kelas</option></select><button class="b g" onclick="muat()">Muat ulang</button></div>
+<p class="prog" id="sy"></p>
+<div style="overflow-x:auto" id="cls"></div>
+<div class="row" style="margin-top:10px"><button class="b" onclick="csv()">Unduh CSV</button><button class="b g" onclick="window.print()">Cetak</button><button class="b g" onclick="clr()">Hapus data perangkat</button><button class="b g" onclick="kirimSemua()">Kirim ke Sheets</button></div>
+<p class="prog" id="sm"></p>
+</div></div>
+</section>
+</div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
